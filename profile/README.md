@@ -220,11 +220,8 @@ Report software issues in the relevant repository; core issues go to
 
 ## Paper and Open Source
 
-Read the bioRxiv preprint:
-[TAFFISH: shell-native command-level reproducibility for bioinformatics](https://www.biorxiv.org/content/10.1101/2025.09.15.672424).
-
-Authors: Kaiyuan Han, Ting Wang, Shishi Yuan, Caiyi Ma, Wei Su, Xiaolong Li,
-Kejun Deng, Hao Lin, and Hao Lyu.
+Kaiyuan Han et al. [TAFFISH: shell-native command-level reproducibility for bioinformatics](https://doi.org/10.1093/bioinformatics/btag825).
+*Bioinformatics*. 2026;42(12):btag825.
 
 The core implementation is open source under [Apache License 2.0](https://github.com/taffish/taffish/blob/main/LICENSE).
 Packaged third-party tools retain their own licenses.

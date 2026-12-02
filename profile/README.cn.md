@@ -203,11 +203,8 @@ taf-fastqc-v0.12.1-r1 fastqc reads.fq.gz
 
 ## 论文与开源
 
-阅读 bioRxiv 预印本：
-[TAFFISH: shell-native command-level reproducibility for bioinformatics](https://www.biorxiv.org/content/10.1101/2025.09.15.672424)。
-
-作者：Kaiyuan Han、Ting Wang、Shishi Yuan、Caiyi Ma、Wei Su、Xiaolong Li、
-Kejun Deng、Hao Lin 和 Hao Lyu。
+Kaiyuan Han 等：[TAFFISH: shell-native command-level reproducibility for bioinformatics](https://doi.org/10.1093/bioinformatics/btag825)。
+*Bioinformatics*. 2026;42(12):btag825.
 
 核心实现以 [Apache License 2.0](https://github.com/taffish/taffish/blob/main/LICENSE) 开源；
 封装的第三方工具保留各自的许可证。
