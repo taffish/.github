@@ -8,6 +8,8 @@ TAFFISH 将生物信息学工具和轻量流程封装成带版本的命令。安
 用于已有的 shell 脚本、HPC 作业和工作流。TAFFISH 关注命令级可复现性，不替代你
 使用的工作流系统。
 
+**阅读论文：**[*Bioinformatics*，2026](https://doi.org/10.1093/bioinformatics/btag825)
+
 <a id="目录"></a>
 <a id="面向用户"></a>
 
@@ -68,8 +70,8 @@ Hub 网页不执行你的分析。本地工具由 [TAFFISH 核心仓库](https:/
 macOS 无需此确认，会忽略该参数。
 
 个人安装仅供当前账号使用，无需 `sudo`；系统安装供整台设备的所有用户使用。四条命令只需执行一条。
-系统安装需要管理员权限，`sudo` 仍可能要求输入密码。共享安装应安排使用者接受运行时条款，
-或由具有相应授权的管理员代为接受。
+系统安装需要管理员权限，`sudo` 仍可能要求输入密码。在 Linux 上共享安装时，使用者须接受运行时条款，
+也可由获授权的管理员代为接受。
 
 ### GitHub
 
@@ -112,9 +114,9 @@ curl -fsSL https://gitee.com/taffish-org/taffish/raw/main/install/install-taffis
 
 两种下载来源使用相同的默认路径：
 
-- **个人安装：**核心命令位于 `~/.local/bin`，app 和本地 Hub 数据位于
+- **个人安装**：核心命令位于 `~/.local/bin`，app 和本地 Hub 数据位于
   `~/.local/share/taffish`。执行 `export PATH="$HOME/.local/bin:$HOME/.local/share/taffish/bin:$PATH"`。
-- **系统安装：**核心命令和共享 app 命令位于 `/usr/local/bin`，共享数据位于
+- **系统安装**：核心命令和共享 app 命令位于 `/usr/local/bin`，共享数据位于
   `/opt/taffish`。执行 `export PATH="/usr/local/bin:$PATH"`。
 
 随后用 `taf --version` 验证。这些 export 只对当前 shell 会话及其子进程生效，不会保存到新终端。
@@ -145,13 +147,13 @@ taf install --user fastqc 0.12.1-r1
 taf-fastqc-v0.12.1-r1 fastqc --version
 ```
 
+`fastqc --version` 在容器中运行，输出 `FastQC v0.12.1`。封装命令名 `taf-fastqc-v0.12.1-r1`
+固定了工具版本（`0.12.1`）和封装修订号（`r1`）。首次运行可能需要下载镜像。
+
 系统级安装核心不会让后续 `taf` 命令自动使用系统范围。若要共享这个 app，应由管理员
 改用 `sudo taf update --system` 和 `sudo taf install --system fastqc 0.12.1-r1`；
 普通用户随后正常运行已安装命令即可。后端和缓存权限见
 [共享安装指南](https://github.com/taffish/taffish-docs/blob/main/zh/system-administration.cn.md)。
-
-最后一条命令会在容器中运行 FastQC，输出 `FastQC v0.12.1`。命令名固定了工具版本
-（`0.12.1`）和封装修订号（`r1`）；首次运行可能需要下载镜像。
 
 实际分析时，在存有你自己的 `reads.fq.gz` 的目录中，可以先查看将要执行的命令：
 

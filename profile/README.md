@@ -9,6 +9,8 @@ commands. Install a specific version and use it in your existing shell scripts,
 HPC jobs, or workflow systems. TAFFISH focuses on command-level reproducibility;
 it does not replace your workflow system.
 
+**Read the paper:** [*Bioinformatics*, 2026](https://doi.org/10.1093/bioinformatics/btag825)
+
 <a id="table-of-contents"></a>
 <a id="for-users"></a>
 
@@ -75,8 +77,8 @@ and ignores the option.
 
 Choose a personal installation for your account (no `sudo`) or a system-wide installation for all users.
 Run only one of the four commands. System-wide installation requires administrator access;
-`sudo` may prompt for your password. For a shared installation, users must accept the runtime terms,
-or an administrator with the appropriate authority may accept on their behalf.
+`sudo` may prompt for your password. For a shared Linux installation, users must accept the runtime
+terms, or an authorized administrator may accept them on their behalf.
 
 ### GitHub
 
@@ -155,15 +157,15 @@ taf install --user fastqc 0.12.1-r1
 taf-fastqc-v0.12.1-r1 fastqc --version
 ```
 
+`fastqc --version` runs inside the container and prints `FastQC v0.12.1`. The wrapper name
+`taf-fastqc-v0.12.1-r1` fixes both the tool version (`0.12.1`) and the packaging revision (`r1`).
+The first run may download the container image.
+
 Installing the core system-wide does not change later `taf` commands to system
 scope. To share this app, an administrator instead uses `sudo taf update --system`
 and `sudo taf install --system fastqc 0.12.1-r1`; users then run the installed
 command normally. See the [shared-installation guide](https://github.com/taffish/taffish-docs/blob/main/en/system-administration.en.md)
 for backend and cache permissions.
-
-The last command runs FastQC inside its container and prints `FastQC v0.12.1`.
-Its command name fixes the tool version (`0.12.1`) and packaging revision
-(`r1`). The first run may download the container image.
 
 For a real analysis, work in a directory containing your own `reads.fq.gz`.
 You can inspect the command before running it:
