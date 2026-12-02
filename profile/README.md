@@ -11,7 +11,12 @@ it does not replace your workflow system.
 
 **Read the paper:** [*Bioinformatics*, 2026](https://doi.org/10.1093/bioinformatics/btag825)
 
+---
+
 <a id="table-of-contents"></a>
+
+**On this page:** [How it works](#how-it-fits-together) · [Install and try](#install-and-try) · [Capabilities and guides](#capabilities-and-guides) · [Contribute](#develop-and-contribute) · [Paper and license](#paper-and-open-source)
+
 <a id="for-users"></a>
 
 ## Start Here
