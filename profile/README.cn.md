@@ -2,11 +2,10 @@
 
 [English](README.md) | [中文](README.cn.md) · [官网](https://taffish.com)
 
-**将可复现性带回 shell。**
+**Don’t just run it. Reproduce it.**
 
-TAFFISH 将生物信息学工具和轻量流程封装成带版本的命令。安装指定版本后，可以直接
-用于已有的 shell 脚本、HPC 作业和工作流。TAFFISH 关注命令级可复现性，不替代你
-使用的工作流系统。
+TAFFISH 将可复现性带回 Shell。它将生物信息学工具和轻量流程封装成带版本的命令。
+安装指定版本后，即可在已有的 Shell 脚本、HPC 作业或工作流中使用。
 
 **阅读论文：**[*Bioinformatics*，2026](https://doi.org/10.1093/bioinformatics/btag825)
 

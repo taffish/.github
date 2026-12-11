@@ -2,12 +2,11 @@
 
 [English](README.md) | [中文](README.cn.md) · [Website](https://taffish.com)
 
-**Bring reproducibility back to the shell.**
+**Don’t just run it. Reproduce it.**
 
-TAFFISH packages bioinformatics tools and lightweight workflows as versioned
-commands. Install a specific version and use it in your existing shell scripts,
-HPC jobs, or workflow systems. TAFFISH focuses on command-level reproducibility;
-it does not replace your workflow system.
+TAFFISH brings reproducibility back to the shell by packaging bioinformatics
+tools and lightweight workflows as versioned commands. Install a specific
+version and use it in your existing shell scripts, HPC jobs, or workflow systems.
 
 **Read the paper:** [*Bioinformatics*, 2026](https://doi.org/10.1093/bioinformatics/btag825)
 
