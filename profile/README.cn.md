@@ -28,6 +28,7 @@ TAFFISH 将可复现性带回 Shell。它将生物信息学工具和轻量流程
 | 查看流程和示例报告 | [Flow 门户](https://taffish.github.io/flows/) |
 | 封装自己的工具 | [App 开发指南](https://github.com/taffish/taffish-docs/blob/main/zh/app-developer-guide.cn.md) |
 | 浏览 TAFFISH 源代码 | [TAFFISH 核心仓库](https://github.com/taffish/taffish) |
+| 询问用法或分享使用经验 | [GitHub Discussions](https://github.com/taffish/taffish/discussions)。遇到可复现的 bug，请到对应仓库的 Issues 反馈。 |
 
 <a id="flow-门户与案例"></a>
 

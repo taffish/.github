@@ -27,6 +27,7 @@ version and use it in your existing shell scripts, HPC jobs, or workflow systems
 | Explore flows and example reports | [Flow Portal](https://taffish.github.io/flows/) |
 | Package a tool of my own | [App Developer Guide](https://github.com/taffish/taffish-docs/blob/main/en/app-developer-guide.en.md) |
 | Browse the TAFFISH source code | [TAFFISH core](https://github.com/taffish/taffish) |
+| Ask a usage question or share how I use TAFFISH | [GitHub Discussions](https://github.com/taffish/taffish/discussions). For a reproducible bug, open an issue in the affected repository. |
 
 <a id="flow-portal-and-examples"></a>
 
