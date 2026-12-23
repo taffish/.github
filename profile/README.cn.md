@@ -154,7 +154,7 @@ taf-fastqc-v0.12.1-r1 fastqc reads.fq.gz
 
 - **查公开资料。** 能访问网页的 AI 助手可以从 [Hub 的 AI 阅读入口](https://taffish.github.io/llms.txt)
   找到[对应版本](https://taffish.github.io/ai/fastqc/0.12.1-r1/index.md)和[空白复现记录模板](https://taffish.github.io/data/fastqc/0.12.1-r1/record.json)，无需在本机安装 TAFFISH 或连接 MCP。
-- **用随包 Skill 整理记录。** [*Reproducible Bioinformatics*](https://github.com/taffish/taffish-docs/blob/main/README.cn.md#用户指南) 引导兼容的助手逐项核对命令、输入文件校验值、
+- **用随包 Skill 整理记录。** [*Reproducible Bioinformatics*](https://github.com/taffish/taffish-docs/blob/main/zh/agent-skill.cn.md) 引导兼容的助手逐项核对命令、输入文件校验值、
   运行环境和预期输出。先在客户端确认加载了随包副本。仅凭命令相同，还不能确认两次结果一致。
 - **用 MCP 核对本机。** [`taffish-mcp` 服务](https://github.com/taffish/taffish-docs/blob/main/zh/taffish-mcp.cn.md)通过模型上下文协议（MCP）
   让助手检查已安装版本、预览调用。只需查看时，请显式选择 `readonly`。默认的 `classic` 模式允许管理写入，关闭分析执行。
@@ -165,7 +165,7 @@ taf-fastqc-v0.12.1-r1 fastqc reads.fq.gz
 | 能力 | 可以做什么 | 详细说明 |
 | --- | --- | --- |
 | App 管理 | 查找、安装和升级工具，在脚本中使用明确版本。 | [Hub 使用指南](https://github.com/taffish/taffish-docs/blob/main/zh/taffish-hub.cn.md) |
-| App 接口 | 按版本查看命令入口、参数类型和用法示例。 | [用法词典](https://taffish.github.io/zh/tasks/) · [用户指南](https://github.com/taffish/taffish-docs/blob/main/README.cn.md#用户指南) |
+| App 接口 | 按版本查看命令入口、参数类型和用法示例。 | [用法词典](https://taffish.github.io/zh/tasks/) · [App 接口指南](https://github.com/taffish/taffish-docs/blob/main/zh/app-interfaces.cn.md) |
 | AI 助手 | 用 Skill 复核分析记录，用 MCP 核对本机安装。 | [AI 阅读入口](https://taffish.github.io/llms.txt) · [MCP 指南](https://github.com/taffish/taffish-docs/blob/main/zh/taffish-mcp.cn.md) · [客户端配置](https://github.com/taffish/taffish-docs/blob/main/zh/mcp-clients.cn.md) |
 | TAF 脚本 | 在 `.taf` 源码中描述和组合命令，再编译为 shell。 | [TAF 教程](https://github.com/taffish/taffish-docs/blob/main/zh/taf-script-tutorial.cn.md) |
 | 容器后端 | 使用 Docker、Podman 或 Apptainer 运行容器化 App，具体支持情况以该 App 为准。 | [后端配置](https://github.com/taffish/taffish-docs/blob/main/zh/quick-start.cn.md#容器后端) |

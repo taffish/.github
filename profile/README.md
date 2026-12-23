@@ -165,7 +165,7 @@ Compiling lets you review execution; it does not validate your data or results.
 - **Public help.** An assistant with web access can follow the [Hub’s AI reading guide](https://taffish.github.io/llms.txt)
   to find the [exact release](https://taffish.github.io/ai/fastqc/0.12.1-r1/index.md) and a [blank record template](https://taffish.github.io/data/fastqc/0.12.1-r1/record.json).
   This requires neither a local TAFFISH installation nor an MCP connection.
-- **Bundled Skill.** [*Reproducible Bioinformatics*](https://github.com/taffish/taffish-docs/blob/main/README.md#user-guides)
+- **Bundled Skill.** [*Reproducible Bioinformatics*](https://github.com/taffish/taffish-docs/blob/main/en/agent-skill.en.md)
   gives compatible assistants a checklist for reviewing the command, input checksums,
   runtime environment and expected outputs. Check which Skill copy your client loads. Matching commands alone do not prove identical results.
 - **Local checks.** The [`taffish-mcp` server](https://github.com/taffish/taffish-docs/blob/main/en/taffish-mcp.en.md)
@@ -178,7 +178,7 @@ Compiling lets you review execution; it does not validate your data or results.
 | Capability | What it provides | Learn more |
 | --- | --- | --- |
 | App management | Discover, install and upgrade tools; keep explicit versions for scripts. | [Using the Hub](https://github.com/taffish/taffish-docs/blob/main/en/taffish-hub.en.md) |
-| App interfaces | Check entry points, typed parameters and examples for a specific release. | [Usage dictionary](https://taffish.github.io/en/tasks/) · [User guides](https://github.com/taffish/taffish-docs/blob/main/README.md#user-guides) |
+| App interfaces | Check entry points, typed parameters and examples for a specific release. | [Usage dictionary](https://taffish.github.io/en/tasks/) · [App interface guide](https://github.com/taffish/taffish-docs/blob/main/en/app-interfaces.en.md) |
 | AI assistants | Use the Skill to review an analysis record and MCP to check a local installation. | [AI reading guide](https://taffish.github.io/llms.txt) · [MCP guide](https://github.com/taffish/taffish-docs/blob/main/en/taffish-mcp.en.md) · [Client setup](https://github.com/taffish/taffish-docs/blob/main/en/mcp-clients.en.md) |
 | TAF scripting | Describe commands and combine them in `.taf` source, compiled to shell. | [TAF tutorial](https://github.com/taffish/taffish-docs/blob/main/en/taf-script-tutorial.en.md) |
 | Container backends | Run containerized Apps with Docker, Podman or Apptainer, depending on the App. | [Backend setup](https://github.com/taffish/taffish-docs/blob/main/en/quick-start.en.md#container-backends) |
