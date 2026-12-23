@@ -4,58 +4,29 @@
 
 **Don’t just run it. Reproduce it.**
 
-TAFFISH brings reproducibility back to the shell by packaging bioinformatics
-tools and lightweight workflows as versioned commands. Install a specific
-version and use it in your existing shell scripts, HPC jobs, or workflow systems.
+TAFFISH packages bioinformatics tools and lightweight workflows as versioned commands
+for your existing shell scripts, HPC jobs and workflow systems.
 
-**Read the paper:** [*Bioinformatics*, 2026](https://doi.org/10.1093/bioinformatics/btag825)
-
----
+For example, `taf-fastqc-v0.12.1-r1` pins both FastQC `0.12.1` and TAFFISH packaging
+revision `r1`. Keep that release installed and an older script can still use it after an upgrade.
 
 <a id="table-of-contents"></a>
 
-**On this page:** [How it works](#how-it-fits-together) · [Install and try](#install-and-try) · [Capabilities and guides](#capabilities-and-guides) · [Contribute](#develop-and-contribute) · [Paper and license](#paper-and-open-source)
+**[Browse the Hub](https://taffish.github.io/en/) · [Install and try](#install-and-try) · [Use an AI assistant](#working-with-an-ai-assistant) · [Documentation](https://github.com/taffish/taffish-docs) · [Read the paper](https://doi.org/10.1093/bioinformatics/btag825)**
 
 <a id="for-users"></a>
+<a id="flow-portal-and-examples"></a>
 
 ## Start Here
 
-| I want to… | Go to |
+| I want to… | Start with |
 | --- | --- |
-| Install TAFFISH and run my first app | [Quick Start](https://github.com/taffish/taffish-docs/blob/main/en/quick-start.en.md) |
-| Find a tool, version, or installation command | [TAFFISH Hub](https://taffish.github.io/) |
-| Explore flows and example reports | [Flow Portal](https://taffish.github.io/flows/) |
-| Package a tool of my own | [App Developer Guide](https://github.com/taffish/taffish-docs/blob/main/en/app-developer-guide.en.md) |
-| Browse the TAFFISH source code | [TAFFISH core](https://github.com/taffish/taffish) |
-| Ask a usage question or share how I use TAFFISH | [GitHub Discussions](https://github.com/taffish/taffish/discussions). For a reproducible bug, open an issue in the affected repository. |
-
-<a id="flow-portal-and-examples"></a>
-
-The Flow Portal includes RNA-seq, quality control, BLAST, and phylogeny routes.
-For a detailed case study, see the [RNA-seq Flow Family](https://taffish.github.io/rnaseq-flows/).
-
-<a id="what-taffish-provides"></a>
-<a id="how-taffish-hub-works"></a>
-
-## How It Fits Together
-
-1. **An app describes a command.** Its `.taf` source describes execution, while
-   `taffish.toml` records its identity, version and dependencies. Help travels
-   with the app. A tool app wraps a program; a flow combines versioned apps.
-2. **The Hub connects releases and resources.** App repositories publish releases
-   and build their container images where needed. The [Index](https://github.com/taffish/taffish-index)
-   records source identities, image metadata and smoke-check results. Both the
-   Hub website and the CLI use this catalog to discover releases.
-3. **The installed command runs in your environment.** `taf` installs a selected
-   release and creates its versioned command. The `taffish` compiler translates
-   TAF source into shell; containerized commands invoke Docker, Podman or
-   Apptainer. Your script controls how commands fit into an analysis.
-
-The Hub website does not run your analysis. The local tools live in
-[TAFFISH core](https://github.com/taffish/taffish); the browser interface lives in
-[the Hub website repository](https://github.com/taffish/taffish.github.io).
-See the [system architecture](https://github.com/taffish/taffish/blob/main/docs/architecture/README.en.md)
-for the full component map.
+| Run my first tool | [Quick Start](https://github.com/taffish/taffish-docs/blob/main/en/quick-start.en.md) or [try FastQC below](#try-fastqc) |
+| Check a parameter or draft a command | [Try the Scanpy 1.13.1-r1 guide](https://taffish.github.io/en/apps/scanpy/1.13.1-r1/) |
+| Explore workflows and example reports | [Flows](https://taffish.github.io/en/flows/) · [RNA-seq case study](https://taffish.github.io/rnaseq-flows/) |
+| Reproduce an analysis | [Reproduction guide](https://taffish.github.io/en/knowledge/) · [FastQC record template](https://taffish.github.io/data/fastqc/0.12.1-r1/record.json) |
+| Understand how TAFFISH works | [How it fits together](#how-it-fits-together) · [Core source](https://github.com/taffish/taffish) |
+| Ask a question or share a workflow | [GitHub Discussions](https://github.com/taffish/taffish/discussions) |
 
 <a id="installation"></a>
 <a id="try-a-tool"></a>
@@ -63,60 +34,44 @@ for the full component map.
 ## Install and Try
 
 Choose [GitHub](#github), [Gitee](#gitee) or [local/offline installation](https://github.com/taffish/taffish/blob/main/README.md#local-or-offline-install).
-The official packages include `taf`, `taffish` and `taffish-mcp`; installing and checking these commands
-does not require a separate Lisp installation or a container backend. The online commands below need
-`curl` and network access.
+The official packages include `taf`, `taffish` and `taffish-mcp`. Installing and checking
+these commands requires neither a separate Lisp installation nor a container backend.
 
-| Supported platform | Additional requirements |
+| Platform | Requirements for online installation |
 | --- | --- |
-| Apple Silicon Mac, macOS 15 or later | None |
-| glibc-based Linux x86-64 | `tar`, `gzip` |
+| Apple Silicon Mac, macOS 15 or later | `curl` |
+| Linux x86-64, glibc 2.17 or later | `curl`, `tar`, `gzip` and [kernel support for process startup](https://github.com/taffish/taffish/blob/main/install/README.md#requirements) |
 
-See the [core installation guide](https://github.com/taffish/taffish#quick-install) for full platform details.
+For a **personal install**, run one complete block below. Both fetch the installer from `main`, so the version can change. See [0.13.0 packages](https://github.com/taffish/taffish/releases/tag/v0.13.0) or check the [installation options](https://github.com/taffish/taffish#quick-install) for a fixed version or shared deployment.
 
-The commands below include `--accept-runtime-license`. On Linux, this explicitly accepts the
-[LispWorks runtime terms](https://github.com/taffish/taffish/blob/main/licenses/LISPWORKS-RUNTIME.txt)
-without an interactive `yes` prompt; read and accept the terms before running a command.
-Omit the option if you prefer to confirm during installation. macOS does not require this confirmation
-and ignores the option.
+**On Linux**, read the package’s [LispWorks runtime terms](https://github.com/taffish/taffish/blob/main/licenses/LISPWORKS-RUNTIME.txt) first. Under revision 2 in 0.13.0, installation or use means acceptance. The installer displays a notice and continues. If you disagree, do not install or use the software. Older packages may prompt for confirmation.
 
-Choose a personal installation for your account (no `sudo`) or a system-wide installation for all users.
-Run only one of the four commands. System-wide installation requires administrator access;
-`sudo` may prompt for your password. For a shared Linux installation, users must accept the runtime
-terms, or an authorized administrator may accept them on their behalf.
+**The bundled Skill in 0.13.0** is linked into `~/.agents/skills/` and `~/.claude/skills/` by default for a standard personal installation. To skip it, add `--no-skill` after `--user`. The installer remembers this choice for upgrades of the same installation.
 
 ### GitHub
 
-**Personal installation:**
-
 ```sh
-curl -fsSL https://raw.githubusercontent.com/taffish/taffish/main/install/install-taffish.sh | sh -s -- --user --accept-runtime-license
-```
-
-**System-wide installation:**
-
-```sh
-curl -fsSL https://raw.githubusercontent.com/taffish/taffish/main/install/install-taffish.sh | sudo sh -s -- --system --accept-runtime-license
+(
+  installer=$(mktemp "${TMPDIR:-/tmp}/taffish-install.XXXXXXXX") || exit 1
+  trap 'rm -f "$installer"' EXIT
+  curl -fsSL -o "$installer" https://raw.githubusercontent.com/taffish/taffish/main/install/install-taffish.sh &&
+    sh "$installer" --user
+)
 ```
 
 <a id="china--gitee"></a>
 
 ### Gitee
 
-Use Gitee if GitHub downloads are slow or unavailable. This installer selects the China index
-for a new configuration. On macOS, it downloads and reassembles archive parts automatically;
-GitHub and Linux downloads use complete archives.
-
-**Personal installation:**
+Use this mirror if GitHub downloads are slow. It selects the China Index for a new configuration.
 
 ```sh
-curl -fsSL https://gitee.com/taffish-org/taffish/raw/main/install/install-taffish.gitee.sh | sh -s -- --user --accept-runtime-license
-```
-
-**System-wide installation:**
-
-```sh
-curl -fsSL https://gitee.com/taffish-org/taffish/raw/main/install/install-taffish.gitee.sh | sudo sh -s -- --system --accept-runtime-license
+(
+  installer=$(mktemp "${TMPDIR:-/tmp}/taffish-install.XXXXXXXX") || exit 1
+  trap 'rm -f "$installer"' EXIT
+  curl -fsSL -o "$installer" https://gitee.com/taffish-org/taffish/raw/main/install/install-taffish.gitee.sh &&
+    sh "$installer" --user
+)
 ```
 
 <a id="for-your-account-only"></a>
@@ -125,21 +80,13 @@ curl -fsSL https://gitee.com/taffish-org/taffish/raw/main/install/install-taffis
 
 ### PATH and Verification
 
-Both download sources use the same default paths:
+Choose the line for your installation. Both put your personal App commands first for the FastQC example below.
 
-- **Personal:** core commands go in `~/.local/bin`; apps and local Hub data stay under
-  `~/.local/share/taffish`. Run `export PATH="$HOME/.local/bin:$HOME/.local/share/taffish/bin:$PATH"`.
-- **System-wide:** core and shared app commands go in `/usr/local/bin`; shared data goes in
-  `/opt/taffish`. Run `export PATH="/usr/local/bin:$PATH"`.
+- **Personal:** `export PATH="$HOME/.local/bin:$HOME/.local/share/taffish/bin:$PATH"`
+- **System-wide:** `export PATH="$HOME/.local/share/taffish/bin:/usr/local/bin:$PATH"`
 
-Then check with `taf --version`. These exports affect the current shell session and its child processes,
-not future terminals. For a personal installation, add the same export to `~/.zshrc` (Zsh) or
-`~/.bashrc` (interactive Bash). For a Bash login shell, use `~/.bash_profile`, or have it load
-`~/.bashrc`. Open a new terminal and check again. The installer does not edit shell profiles.
-
-For a shared installation, the administrator should ensure each user's PATH includes `/usr/local/bin`.
-Running an installed app does not itself require `sudo`, though the container backend may have its
-own permission requirements.
+Check `command -v taf` and `taf --version`. To keep the setting in new terminals,
+add the same export to your shell startup file. The installer does not edit it.
 
 For other installation methods and maintenance, see
 [local/offline installation](https://github.com/taffish/taffish/blob/main/README.md#local-or-offline-install),
@@ -153,21 +100,19 @@ To try a containerized tool, also have Git, network access and a working Docker,
 Podman or Apptainer backend. With either core installation above, the following
 installs FastQC **for your account only** and prints its version, without input data.
 
-If your personal app command directory is not on `PATH`, first run
-`export PATH="$HOME/.local/share/taffish/bin:$PATH"`.
-
 ```sh
+taf doctor --init --user
 taf update --user
 taf install --user fastqc 0.12.1-r1
-taf-fastqc-v0.12.1-r1 fastqc --version
+taf-fastqc-v0.12.1-r1 -- --version
 ```
 
-`fastqc --version` runs inside the container and prints `FastQC v0.12.1`. The wrapper name
-`taf-fastqc-v0.12.1-r1` fixes both the tool version (`0.12.1`) and the packaging revision (`r1`).
-The first run may download the container image.
+The first line creates missing personal directories, including the Apptainer SIF cache. Converting a container image to SIF for the first time also requires `mksquashfs`.
+
+The first `--` passes `--version` to FastQC. Expect `FastQC v0.12.1`. The first run may download the container image. Omit `--` to see the wrapper version, including `r1`.
 
 Installing the core system-wide does not change later `taf` commands to system
-scope. To share this app, an administrator instead uses `sudo taf update --system`
+scope. To share this App, an administrator instead uses `sudo taf update --system`
 and `sudo taf install --system fastqc 0.12.1-r1`; users then run the installed
 command normally. See the [shared-installation guide](https://github.com/taffish/taffish-docs/blob/main/en/system-administration.en.md)
 for backend and cache permissions.
@@ -191,16 +136,54 @@ taf-fastqc-v0.12.1-r1 fastqc reads.fq.gz
 The same versioned command can be used in a shell script or a workflow system.
 Compiling lets you review execution; it does not validate your data or results.
 
+<a id="what-taffish-provides"></a>
+<a id="how-taffish-hub-works"></a>
+
+## How It Fits Together
+
+1. **An App packages a tool or a Flow.** Its `.taf` source describes what to run.
+   `taffish.toml` records the version, packaging revision and dependencies.
+   A Flow can combine several versioned commands.
+2. **The [Index](https://github.com/taffish/taffish-index) connects each release to its resources.**
+   The Hub and the CLI use the same release records. Where available, the Index
+   selects a structured description (`help-v1`) bundled with the App or supplied
+   by the [Interface Catalog](https://github.com/taffish/interface-catalog). With 0.13.0 you can update that help independently while keeping the same App release.
+3. **The Hub helps you prepare a command.** [Search by task or parameter](https://taffish.github.io/en/tasks/),
+   select the exact release, fill in a form and copy a draft. Coverage varies by release.
+   For options not listed, check that release’s original help. The website does not run your analysis.
+4. **You run the command in your environment.** `taf` installs the selected release.
+   The `taffish` compiler translates TAF source into shell. Containerized commands
+   use Docker, Podman or Apptainer, depending on the App.
+
+[System architecture](https://github.com/taffish/taffish/blob/main/docs/architecture/README.en.md) · [Hub website source](https://github.com/taffish/taffish.github.io)
+
+### Working with an AI assistant
+
+> My script runs `taf-fastqc-v0.12.1-r1 fastqc reads.fq.gz`. Which tool version
+> and packaging revision does this pin? What else should I record so someone can reproduce the report?
+
+- **Public help.** An assistant with web access can follow the [Hub’s AI reading guide](https://taffish.github.io/llms.txt)
+  to find the [exact release](https://taffish.github.io/ai/fastqc/0.12.1-r1/index.md) and a [blank record template](https://taffish.github.io/data/fastqc/0.12.1-r1/record.json).
+  This requires neither a local TAFFISH installation nor an MCP connection.
+- **Bundled Skill.** [*Reproducible Bioinformatics*](https://github.com/taffish/taffish-docs/blob/main/README.md#user-guides)
+  gives compatible assistants a checklist for reviewing the command, input checksums,
+  runtime environment and expected outputs. Check which Skill copy your client loads. Matching commands alone do not prove identical results.
+- **Local checks.** The [`taffish-mcp` server](https://github.com/taffish/taffish-docs/blob/main/en/taffish-mcp.en.md)
+  lets assistants inspect installed versions and preview calls via the Model Context Protocol (MCP).
+  Choose `readonly` for inspection. The default `classic` mode permits management writes and disables execution.
+  Running an eligible plan requires a configured `execute` connection and your approval in a separate terminal for each run.
+
 ## Capabilities and Guides
 
 | Capability | What it provides | Learn more |
 | --- | --- | --- |
 | App management | Discover, install and upgrade tools; keep explicit versions for scripts. | [Using the Hub](https://github.com/taffish/taffish-docs/blob/main/en/taffish-hub.en.md) |
+| App interfaces | Check entry points, typed parameters and examples for a specific release. | [Usage dictionary](https://taffish.github.io/en/tasks/) · [User guides](https://github.com/taffish/taffish-docs/blob/main/README.md#user-guides) |
+| AI assistants | Use the Skill to review an analysis record and MCP to check a local installation. | [AI reading guide](https://taffish.github.io/llms.txt) · [MCP guide](https://github.com/taffish/taffish-docs/blob/main/en/taffish-mcp.en.md) · [Client setup](https://github.com/taffish/taffish-docs/blob/main/en/mcp-clients.en.md) |
 | TAF scripting | Describe commands and combine them in `.taf` source, compiled to shell. | [TAF tutorial](https://github.com/taffish/taffish-docs/blob/main/en/taf-script-tutorial.en.md) |
-| Container backends | Run containerized apps with Docker, Podman or Apptainer, subject to each app's support. | [Backend setup](https://github.com/taffish/taffish-docs/blob/main/en/quick-start.en.md#container-backends) |
-| Flows and reports | Compose versioned apps into reusable analyses, with reports where the flow provides them. A flow needs its own container only if its implementation requires one. | [Flow guide](https://github.com/taffish/taffish-docs/blob/main/en/taf-flow-developer-guide.en.md) |
-| Interactive apps | Some apps provide browser interfaces or desktop sessions; their help describes backend, port and access requirements. | [Example: Cytoscape](https://github.com/taffish/cytoscape/blob/v3.10.5-r1/docs/help.md) |
-| AI-client integration | `taffish-mcp` exposes inspection, validation and compilation through MCP; it does not execute analyses or start containers. | [MCP guide](https://github.com/taffish/taffish-docs/blob/main/en/taffish-mcp.en.md) |
+| Container backends | Run containerized Apps with Docker, Podman or Apptainer, depending on the App. | [Backend setup](https://github.com/taffish/taffish-docs/blob/main/en/quick-start.en.md#container-backends) |
+| Flows and reports | Compose versioned Apps into a workflow and explore example reports. | [Flow guide](https://github.com/taffish/taffish-docs/blob/main/en/taf-flow-developer-guide.en.md) |
+| Interactive Apps | Some Apps provide browser interfaces or desktop sessions; their help describes backend, port and access requirements. | [Example: Cytoscape](https://github.com/taffish/cytoscape/blob/v3.10.5-r1/docs/help.md) |
 | Verification information | Inspect recorded source commits, image digests and backend smoke results. These checks are not scientific validation. | [Security and trust model](https://github.com/taffish/taffish-docs/blob/main/en/security-model.en.md) |
 | Deployment and diagnosis | Configure personal or shared installations, mirrors and caches; inspect local problems with `taf doctor`. | [Administration](https://github.com/taffish/taffish-docs/blob/main/en/system-administration.en.md) · [Troubleshooting](https://github.com/taffish/taffish-docs/blob/main/en/troubleshooting.en.md) |
 
@@ -214,11 +197,11 @@ user and developer guides. For version-specific changes, see the
 
 Use the [App Developer Guide](https://github.com/taffish/taffish-docs/blob/main/en/app-developer-guide.en.md)
 to package a tool, or the [Flow Developer Guide](https://github.com/taffish/taffish-docs/blob/main/en/taf-flow-developer-guide.en.md)
-to combine commands into a flow. You can develop and use apps without publishing
+to combine commands into a flow. You can develop and use Apps without publishing
 them to the official Hub.
 
 Official Hub publication is currently managed by organization members.
-To propose an app or discuss contributing, contact [support@taffish.com](mailto:support@taffish.com).
+To propose an App or discuss contributing, contact [support@taffish.com](mailto:support@taffish.com).
 Report software issues in the relevant repository; core issues go to
 [taffish/taffish](https://github.com/taffish/taffish/issues).
 
