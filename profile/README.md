@@ -14,7 +14,7 @@ A colleague reading your script can see the FastQC version (`0.12.1`) and the TA
 
 <a id="table-of-contents"></a>
 
-**[Browse the Hub](https://taffish.github.io/en/) · [Install and try](#install-and-try) · [Documentation](https://github.com/taffish/taffish-docs) · [AI assistance](#working-with-an-ai-assistant) · [Paper](#paper-and-open-source)**
+**[Browse the Hub](https://taffish.github.io/en/) · [Install and try](#install-and-try) · [Documentation](https://github.com/taffish/taffish-docs) · [AI assistance](#working-with-an-ai-assistant) · [Container Images](#container-images-for-developers) · [Paper](#paper-and-open-source)**
 
 <a id="for-users"></a>
 <a id="flow-portal-and-examples"></a>
@@ -110,6 +110,22 @@ An assistant can start from the [public release record](https://taffish.github.i
 | [TAFFISH Core](https://github.com/taffish/taffish) | Command-line tools, compiler, MCP server and [releases](https://github.com/taffish/taffish/releases) |
 | [TAFFISH Docs](https://github.com/taffish/taffish-docs) | [TAF tutorial](https://github.com/taffish/taffish-docs/blob/main/en/taf-script-tutorial.en.md), [App management](https://github.com/taffish/taffish-docs/blob/main/en/taffish-hub.en.md) and [security model](https://github.com/taffish/taffish-docs/blob/main/en/security-model.en.md) |
 | [Hub website](https://github.com/taffish/taffish.github.io) | Source for the App browser, parameter guides and command previews |
+
+## Container Images for Developers
+
+All versioned tool images in the TAFFISH Hub are published on [GitHub Container Registry](https://github.com/orgs/taffish/packages) and mirrored to [Docker Hub](https://hub.docker.com/u/taffish).
+
+Developers are welcome to use these images directly in their own applications, workflows and container builds. No TAFFISH installation is required.
+
+```sh
+# GitHub Container Registry
+docker pull ghcr.io/taffish/fastqc:0.12.1-r1
+
+# Docker Hub
+docker pull taffish/fastqc:0.12.1-r1
+```
+
+We recommend using explicit version tags for reproducibility. Third-party software retains its original license.
 
 <a id="for-app-developers"></a>
 

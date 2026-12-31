@@ -14,7 +14,7 @@ taf-fastqc-v0.12.1-r1 fastqc reads.fq.gz
 
 <a id="目录"></a>
 
-**[浏览 Hub](https://taffish.github.io/zh/) · [安装与试用](#安装与试用) · [完整文档](https://github.com/taffish/taffish-docs/blob/main/README.cn.md) · [使用 AI 助手](#使用-ai-助手) · [阅读论文](#论文与开源)**
+**[浏览 Hub](https://taffish.github.io/zh/) · [安装与试用](#安装与试用) · [完整文档](https://github.com/taffish/taffish-docs/blob/main/README.cn.md) · [使用 AI 助手](#使用-ai-助手) · [容器镜像](#面向开发者的容器镜像) · [阅读论文](#论文与开源)**
 
 <a id="面向用户"></a>
 <a id="flow-门户与案例"></a>
@@ -112,6 +112,22 @@ taf-fastqc-v0.12.1-r1 --compile fastqc reads.fq.gz
 | [TAFFISH Core](https://github.com/taffish/taffish) | 命令行工具、编译器、MCP 服务和[发布版本](https://github.com/taffish/taffish/releases) |
 | [TAFFISH Docs](https://github.com/taffish/taffish-docs/blob/main/README.cn.md) | [TAF 教程](https://github.com/taffish/taffish-docs/blob/main/zh/taf-script-tutorial.cn.md)、[App 管理](https://github.com/taffish/taffish-docs/blob/main/zh/taffish-hub.cn.md)与[安全模型](https://github.com/taffish/taffish-docs/blob/main/zh/security-model.cn.md) |
 | [Hub 网页](https://github.com/taffish/taffish.github.io) | App 浏览、参数指南与命令预览的实现 |
+
+## 面向开发者的容器镜像
+
+TAFFISH Hub 收录的所有版本化工具镜像均发布于 [GitHub Container Registry](https://github.com/orgs/taffish/packages)，并同步至 [Docker Hub](https://hub.docker.com/u/taffish)。
+
+欢迎开发者直接使用这些镜像构建自己的应用、工作流和容器镜像，无需安装 TAFFISH。
+
+```sh
+# GitHub Container Registry
+docker pull ghcr.io/taffish/fastqc:0.12.1-r1
+
+# Docker Hub
+docker pull taffish/fastqc:0.12.1-r1
+```
+
+建议使用明确的版本标签，便于复现工具环境。第三方软件保留各自的原始许可证。
 
 <a id="面向-app-开发者"></a>
 
